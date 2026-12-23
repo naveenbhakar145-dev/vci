@@ -1,13 +1,12 @@
-const CACHE_NAME = 'vci-v1';
+const CACHE_NAME = 'vci-v2';
 const ASSETS = [
   '/',
   '/index.html',
-  '/courses.html',
-  '/admission.html',
-  '/contact.html',
-  '/register.html',
-  '/admin-login.html',
-  '/admin-dashboard.html',
+  '/lms-report.html',
+  '/test-schedule.html',
+  '/test-exams-report.html',
+  '/notifications.html',
+  '/contact-us.html',
   '/css/style.css',
   '/js/app.js',
   '/manifest.json',
@@ -16,45 +15,30 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-      )
+      Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
     )
   );
 });
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  const url = new URL(request.url);
-
-  // Skip non-GET requests or external URLs
-  if (request.method !== 'GET' || !url.origin.startsWith(self.location.origin)) {
-    return;
-  }
-
+  if (request.method !== 'GET') return;
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((response) => {
-        if (!response || response.status !== 200 || response.type !== 'basic') {
-          return response;
-        }
+        if (!response || response.status !== 200 || response.type !== 'basic') return response;
         const clone = response.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
         return response;
       }).catch(() => {
-        // Offline fallback: serve the shell (index.html) for navigation requests
-        if (request.mode === 'navigate') {
-          return caches.match('/index.html');
-        }
+        if (request.mode === 'navigate') return caches.match('/index.html');
       });
     })
   );

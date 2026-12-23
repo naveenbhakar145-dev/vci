@@ -1,0 +1,11 @@
+{
+  "appId": "com.vci.app",
+  "appName": "Vertex Career Institute",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "npmClient": "npm",
+  "webServer": {
+    "hostname": "localhost",
+    "port": 8000
+  }
+}

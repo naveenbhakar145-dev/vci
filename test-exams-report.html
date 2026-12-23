@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06b6d4">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>Test Exams Report | VCI</title>
+</head>
+<body>
+  <div class="app">
+    <div id="drawer-overlay" class="drawer-overlay" data-drawer="close"></div>
+    <div id="drawer" class="drawer">
+      <div class="drawer-header">
+        <button class="drawer-close" data-drawer="close">✕</button>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="drawer-avatar">ND</div>
+          <div class="drawer-info">
+            <div class="drawer-name">NIRMALA DEVI</div>
+            <div class="drawer-session">SESSION : 20_21</div>
+          </div>
+        </div>
+      </div>
+      <div class="drawer-nav">
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">🏠</span>HOME</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">📚</span>STUDENTS</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">ℹ️</span>ABOUT</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">🎤</span>DIRECTOR MESSAGE</div>
+        <div class="drawer-item" onclick="showPage('contact-us.html');closeDrawer();"><span class="k">📞</span>CONTACT</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">⚙️</span>SETTINGS</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">📱</span>VCI E-LEARNING APP</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();" style="color:var(--danger);border-color:rgba(239,68,68,0.25);"><span class="k">🚪</span>LOGOUT</div>
+      </div>
+      <div class="drawer-footer">Version - 1.0.0</div>
+    </div>
+    <div id="test-exams-report-page" class="page">
+      <header class="sub-header">
+        <div class="back-title">
+          <button class="back-btn" data-back="home">◀</button>
+          <div>
+            <div class="page-title">Test Exams Report</div>
+            <div class="page-sub">Subject-wise performance analysis</div>
+          </div>
+        </div>
+      </header>
+      <div class="exam-bar">
+        <div class="e"><div class="k">Average</div><div class="v" id="exam-avg">41.17%</div></div>
+        <div class="e"><div class="k">Grand Total</div><div class="v" id="exam-gt">4908/11920</div></div>
+      </div>
+      <div class="tab-row">
+        <div class="tab active" data-tab="TOTAL">TOTAL</div>
+        <div class="tab" data-tab="GK">GK</div>
+        <div class="tab" data-tab="BIOLOGY">BIOLOGY</div>
+        <div class="tab" data-tab="PHYSICS">PHYSICS</div>
+        <div class="tab" data-tab="CHEMISTRY">CHEMISTRY</div>
+      </div>
+      <div class="exam-table-wrap">
+        <table>
+          <thead><tr><th>Exam Name / Exam Date</th><th>Total</th><th>Per. %</th><th>Rank</th></tr></thead>
+          <tbody id="exam-tbody"></tbody>
+        </table>
+      </div>
+      <div style="padding:0 16px 110px;"></div>
+    </div>
+      <nav class="bottom-nav">
+        <a href="index.html" class="nav-item" id="nav-home4" data-to="index.html"><span class="k">🏠</span>Home</a>
+        <a href="test-exams-report.html" class="nav-item active" id="nav-dashboard4" data-to="test-exams-report.html"><span class="k">📊</span>Dashboard</a>
+        <a href="index.html" class="nav-item" id="nav-students4" data-to="index.html"><span class="k">👥</span>Students</a>
+        <a href="notifications.html" class="nav-item" id="nav-inbox4" data-to="notifications.html"><span class="k">💬</span>Inbox</a>
+      </nav>
+    </div>
+    <div id="toast" class="alert"></div>
+    <button id="install-pwa" style="display:none;position:fixed;right:16px;bottom:86px;z-index:100;" class="btn btn-outline" onclick="installPWA()">Install App</button>
+  </div>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

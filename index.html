@@ -3,102 +3,99 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1e3a8a">
-  <meta name="description" content="Vertex Career Institute (VCI) — Empowering careers through quality education.">
+  <meta name="theme-color" content="#06b6d4">
+  <meta name="description" content="Vertex Career Institute (VCI) — Student App">
   <link rel="manifest" href="/manifest.json">
   <link rel="stylesheet" href="/css/style.css">
-  <title>VCI | Vertex Career Institute</title>
+  <title>Home | VCI</title>
 </head>
 <body>
-  <nav class="navbar">
-    <div class="container">
-      <a href="index.html" class="nav-brand">VCI</a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="courses.html">Courses</a></li>
-        <li><a href="admission.html">Admission</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="register.html">Register</a></li>
-      </ul>
-      <div class="nav-actions">
-        <a href="admin-login.html" class="btn btn-outline btn-sm">Admin Login</a>
+  <div class="app">
+    <div id="drawer-overlay" class="drawer-overlay" data-drawer="close"></div>
+    <div id="drawer" class="drawer">
+      <div class="drawer-header">
+        <button class="drawer-close" data-drawer="close">✕</button>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="drawer-avatar">ND</div>
+          <div class="drawer-info">
+            <div class="drawer-name">NIRMALA DEVI</div>
+            <div class="drawer-session">SESSION : 20_21</div>
+          </div>
+        </div>
       </div>
-      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+      <div class="drawer-nav">
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">🏠</span>HOME</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">📚</span>STUDENTS</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">ℹ️</span>ABOUT</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">🎤</span>DIRECTOR MESSAGE</div>
+        <div class="drawer-item" onclick="showPage('contact-us.html');closeDrawer();"><span class="k">📞</span>CONTACT</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">⚙️</span>SETTINGS</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">📱</span>VCI E-LEARNING APP</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();" style="color:var(--danger);border-color:rgba(239,68,68,0.25);"><span class="k">🚪</span>LOGOUT</div>
+      </div>
+      <div class="drawer-footer">Version - 1.0.0</div>
     </div>
-  </nav>
-  <div class="nav-drawer">
-    <button class="nav-drawer-close" aria-label="Close menu">✕</button>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="courses.html">Courses</a></li>
-      <li><a href="admission.html">Admission</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li><a href="register.html">Student Registration</a></li>
-      <li><a href="admin-login.html" style="margin-top:12px;display:block">Admin Login</a></li>
-    </ul>
-    <div class="nav-actions">
-      <a href="admin-login.html" class="btn btn-primary btn-block">Admin Login</a>
+    <div id="home-page" class="page active">
+      <header class="app-header home">
+        <div class="header-left">
+          <button class="menu-btn" data-drawer="open">☰</button>
+        </div>
+        <div class="header-center">
+          <div>Good Morning, Have a good day <span id="student-name" style="font-weight:900;color:var(--teal-dark);">NIRMALA DEVI</span></div>
+          <div class="sub">Vertex Career Institute (VCI)</div>
+        </div>
+        <div class="header-right">
+          <button class="icon-btn" onclick="location.href='https://wa.me/918000123456'">💬</button>
+          <button class="icon-btn" onclick="showPage('notifications-page')">🔔</button>
+        </div>
+      </header>
+      <div class="container home-wrap">
+        <div class="promo-card">
+          <h2>Vertex Career Institute</h2>
+          <p>Empowering careers through quality education and expert guidance.</p>
+          <div class="promo-stats">
+            <div class="stat"><span class="n">100%</span><span class="l">Result Oriented</span></div>
+            <div class="stat"><span class="n">500+</span><span class="l">Students</span></div>
+            <div class="stat"><span class="n">10+</span><span class="l">Courses</span></div>
+          </div>
+        </div>
+        <div class="section-title">Quick Access</div>
+        <div class="icon-grid">
+          <div class="icon-btn-big blue" onclick="showPage('lms-report.html')"><span class="k">📅</span><span>Class Schedule</span></div>
+          <div class="icon-btn-big purple" onclick="showPage('index.html')"><span class="k">❓</span><span>Doubt Schedule</span></div>
+          <div class="icon-btn-big green" onclick="showPage('index.html')"><span class="k">📊</span><span>Attendance</span></div>
+          <div class="icon-btn-big amber" onclick="showPage('test-exams-report.html')"><span class="k">📝</span><span>Test Exam Report</span></div>
+          <div class="icon-btn-big blue" onclick="showPage('test-schedule.html')"><span class="k">📋</span><span>Test Schedule</span></div>
+          <div class="icon-btn-big teal" onclick="showPage('lms-report.html')"><span class="k">📘</span><span>LMS Report</span></div>
+        </div>
+        <div class="elearning-card" onclick="toast('Redirecting to VCI E-Learning App download (demo)')">
+          <span class="k">📱</span>
+          <div>
+            <h3>VCI E-Learning App</h3>
+            <p>Click here to download the full learning app</p>
+          </div>
+          <span class="arrow">→</span>
+        </div>
+        <div class="section-title">School Photos &amp; Videos</div>
+        <div class="media-scroll">
+          <div class="media-item"><span class="k">🖼️</span><span>Classroom</span></div>
+          <div class="media-item"><span class="k">🎓</span><span>Lab</span></div>
+          <div class="media-item"><span class="k">🏆</span><span>Event</span></div>
+          <div class="media-item"><span class="k">📹</span><span>Video 1</span></div>
+          <div class="media-item"><span class="k">📹</span><span>Video 2</span></div>
+          <div class="media-item"><span class="k">📹</span><span>Video 3</span></div>
+        </div>
+        <div style="padding:0 16px 100px;color:var(--text-muted);font-size:0.85rem;text-align:center;">Swipe horizontally to view more media</div>
+      </div>
+      <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active" id="nav-home" data-to="index.html"><span class="k">🏠</span>Home</a>
+        <a href="lms-report.html" class="nav-item" id="nav-dashboard" data-to="lms-report.html"><span class="k">📊</span>Dashboard</a>
+        <a href="index.html" class="nav-item" id="nav-students" data-to="index.html"><span class="k">👥</span>Students</a>
+        <a href="notifications.html" class="nav-item" id="nav-inbox" data-to="notifications.html"><span class="k">💬</span>Inbox</a>
+      </nav>
     </div>
-  </div>
-  <div class="nav-overlay"></div>
-  <main class="container">
-    <section class="hero">
-      <h1>Build Your Future with VCI</h1>
-      <p>Job-oriented courses, expert mentors, and placement support to launch your career.</p>
-      <div class="cta-group">
-        <a href="courses.html" class="btn btn-primary">Explore Courses</a>
-        <a href="admission.html" class="btn btn-outline">Apply for Admission</a>
-      </div>
-    </section>
-    <div class="stats">
-      <div class="stat-item"><span class="number">6+</span><span class="label">Courses</span></div>
-      <div class="stat-item"><span class="number">100%</span><span class="label">Job Oriented</span></div>
-      <div class="stat-item"><span class="number">24/7</span><span class="label">Support</span></div>
-      <div class="stat-item"><span class="number">500+</span><span class="label">Students</span></div>
-    </div>
-    <section class="section">
-      <div class="section-title">About Vertex Career Institute</div>
-      <div class="section-subtitle">We provide industry-relevant training with a focus on practical skills and career growth.</div>
-      <p style="max-width:700px;margin:0 auto;text-align:center;color:var(--text-muted);">Vertex Career Institute (VCI) is dedicated to bridging the gap between education and employment. Our curriculum is designed with industry experts to ensure you learn skills that matter.</p>
-    </section>
-    <section class="section featured-courses">
-      <div class="section-title">Popular Courses</div>
-      <div class="section-subtitle">Choose the path that fits your ambition.</div>
-      <div class="course-grid" id="home-course-grid"></div>
-      <div class="cta-section" style="margin-top:28px;">
-        <a href="courses.html" class="btn btn-primary">View All Courses</a>
-      </div>
-    </section>
-  </main>
-  <footer>
-    <div class="container">
-      <div>
-        <div class="footer-brand">VCI</div>
-        <p>Empowering careers through quality education. Join Vertex Career Institute today.</p>
-      </div>
-      <div>
-        <h4>Quick Links</h4>
-        <ul class="footer-links">
-          <li><a href="courses.html">Courses</a></li>
-          <li><a href="admission.html">Admission</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="register.html">Student Registration</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul class="footer-links">
-          <li>123 Education Street, Tech City</li>
-          <li>+1 (555) 123-4567</li>
-          <li>info@vci.edu</li>
-        </ul>
-      </div>
-      <div class="copyright">© 2026 Vertex Career Institute (VCI). All rights reserved.</div>
-    </div>
-  </footer>
-  <div id="install-hint">
-    <span>Install VCI App</span>
-    <button id="install-btn" class="btn btn-outline">Install</button>
+    <div id="toast" class="alert"></div>
+    <button id="install-pwa" style="display:none;position:fixed;right:16px;bottom:86px;z-index:100;" class="btn btn-outline" onclick="installPWA()">Install App</button>
   </div>
   <script src="/js/app.js" defer></script>
 </body>

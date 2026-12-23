@@ -1,0 +1,8 @@
+node_modules/
+android/
+*.lock
+.env
+.DS_Store
+*.apk
+*.aab
+.capacitor/

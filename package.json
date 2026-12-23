@@ -1,0 +1,19 @@
+{
+  "name": "vertex-career-institute",
+  "version": "1.0.0",
+  "description": "Vertex Career Institute (VCI) — Student PWA wrapped with Capacitor for Android",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo 'No build step required for static PWA'",
+    "cap:add": "npx cap add android",
+    "cap:copy": "npx cap copy",
+    "cap:open": "npx cap open android"
+  },
+  "keywords": ["pwa", "capacitor", "android", "education", "vci"],
+  "author": "Vertex Career Institute",
+  "license": "MIT",
+  "devDependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/core": "^6.1.0"
+  }
+}

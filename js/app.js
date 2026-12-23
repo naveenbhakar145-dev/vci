@@ -1,239 +1,206 @@
-"use strict";
 /* ============================================================
-   Vertex Career Institute (VCI) — App Logic (part 1)
-   Local storage demo data, no backend
+   Vertex Career Institute (VCI) — App Logic (Part 1)
+   localStorage mock data, offline-first, no backend
    ============================================================ */
+const STUDENT_NAME = 'NIRMALA DEVI';
 const KEYS = {
-  students: 'vci_students',
-  admins: 'vci_admins',
-  courses: 'vci_courses',
-  admissions: 'vci_admissions',
-  contacts: 'vci_contacts'
+  lms: 'vci_lms',
+  tests: 'vci_tests',
+  exams: 'vci_exams',
+  notifications: 'vci_notifications'
 };
-function read(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } }
-function write(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
-function initStorage() {
-  if (!localStorage.getItem(KEYS.admins)) {
-    write(KEYS.admins, [{ id: 1, name: 'System Admin', email: 'admin@vci.com', password: 'admin123' }]);
-  }
-  if (!localStorage.getItem(KEYS.courses)) {
-    write(KEYS.courses, [
-      { id: 1, title: 'Full Stack Web Development', duration: '6 months', fee: '$800', category: 'Technology', description: 'Build modern websites with HTML, CSS, JavaScript, React, Node.js, and MongoDB.' },
-      { id: 2, title: 'Data Science & Artificial Intelligence', duration: '8 months', fee: '$1,200', category: 'Technology', description: 'Master Python, statistics, machine learning, and AI model deployment.' },
-      { id: 3, title: 'Graphic Design & UI/UX', duration: '4 months', fee: '$600', category: 'Design', description: 'Learn Photoshop, Illustrator, Figma, and user-centered design principles.' },
-      { id: 4, title: 'Digital Marketing', duration: '3 months', fee: '$500', category: 'Marketing', description: 'SEO, SEM, social media marketing, content strategy, and analytics.' },
-      { id: 5, title: 'Python Programming', duration: '4 months', fee: '$550', category: 'Technology', description: 'From fundamentals to advanced Python with automation and scripting projects.' },
-      { id: 6, title: 'Android App Development', duration: '6 months', fee: '$900', category: 'Technology', description: 'Build native Android apps using Kotlin and Jetpack Compose.' }
+function read(k){try{return JSON.parse(localStorage.getItem(k)||'[]');}catch{return[];}}
+function write(k,d){localStorage.setItem(k,JSON.stringify(d));}
+function initStorage(){
+  if(!localStorage.getItem(KEYS.lms)){
+    write(KEYS.lms,[
+      {id:1,time:'12:00 am',subject:'Physics',topic:'S.H.M. Lecture 76-03',desc:'DPP-12 Simple Harmonic Motion numerical practice',meta:'Chapter 14 • 45 min',type:'lecture',color:'yellow'},
+      {id:2,time:'2:30 pm',subject:'Chemistry',topic:'Organic Chemistry - Alcohols',desc:'Revision of reaction mechanisms and named reactions',meta:'Chapter 11 • 50 min',type:'lecture',color:'green'},
+      {id:3,time:'10:15 am',subject:'Biology',topic:'Cell Division - Mitosis',desc:'Detailed study of prophase, metaphase, anaphase, telophase',meta:'Chapter 8 • 40 min',type:'lecture',color:'yellow'},
+      {id:4,time:'4:00 pm',subject:'Physics',topic:'Electrostatics',desc='Coulomb’s law and electric field problems',meta:'Chapter 1 • 55 min',type:'lecture',color:'green'}
     ]);
   }
-  if (!localStorage.getItem(KEYS.students)) write(KEYS.students, []);
-  if (!localStorage.getItem(KEYS.admissions)) write(KEYS.admissions, []);
-  if (!localStorage.getItem(KEYS.contacts)) write(KEYS.contacts, []);
-}
-function showAlert(containerSelector, type, message) {
-  const container = document.querySelector(containerSelector);
-  if (!container) return;
-  container.querySelectorAll('.alert').forEach((el) => el.remove());
-  const alert = document.createElement('div');
-  alert.className = `alert alert-${type} show`;
-  alert.textContent = message;
-  container.insertAdjacentElement('afterbegin', alert);
-  setTimeout(() => { alert.classList.remove('show'); setTimeout(() => alert.remove(), 300); }, 5000);
-}
-function setNavActive() {
-  const page = location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-links a, .nav-drawer .nav-links a').forEach((a) => {
-    const href = a.getAttribute('href');
-    if (href === page) { a.classList.add('active'); } else { a.classList.remove('active'); }
-  });
-}
-function closeDrawer() {
-  const drawer = document.querySelector('.nav-drawer');
-  const overlay = document.querySelector('.nav-overlay');
-  if (drawer) drawer.classList.remove('open');
-  if (overlay) overlay.classList.remove('open');
-}
-let deferredInstallPrompt = null;
-const installHint = document.getElementById('install-hint');
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; if (installHint) installHint.style.display = 'flex'; });
-function installPWA() { if (!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); deferredInstallPrompt.userChoice.then((choice) => { if (choice.outcome === 'accepted') { installHint.style.display = 'none'; } deferredInstallPrompt = null; }); }
-function initSharedNav() {
-  setNavActive();
-  const toggle = document.querySelector('.nav-toggle');
-  const drawer = document.querySelector('.nav-drawer');
-  const overlay = document.querySelector('.nav-overlay');
-  const closeBtn = document.querySelector('.nav-drawer-close');
-  if (toggle && drawer) { toggle.addEventListener('click', () => { drawer.classList.toggle('open'); overlay.classList.toggle('open'); }); }
-  if (closeBtn && drawer && overlay) { closeBtn.addEventListener('click', closeDrawer); }
-  if (overlay && drawer) { overlay.addEventListener('click', closeDrawer); }
-  document.querySelectorAll('.nav-drawer .nav-links a').forEach((a) => { a.addEventListener('click', closeDrawer); });
-  const installBtn = document.getElementById('install-btn');
-  if (installBtn) installBtn.addEventListener('click', installPWA);
-}
-function renderCourses(containerSelector, filters = {}) {
-  const container = document.querySelector(containerSelector);
-  if (!container) return;
-  const courses = read(KEYS.courses);
-  let filtered = courses.filter((c) => {
-    if (filters.q && !c.title.toLowerCase().includes(filters.q.toLowerCase())) return false;
-    if (filters.category && c.category !== filters.category) return false;
-    return true;
-  });
-  if (filtered.length === 0) {
-    container.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; color: var(--text-muted);">No courses found matching your criteria.</div>`;
-    return;
+  if(!localStorage.getItem(KEYS.tests)){
+    write(KEYS.tests,[
+      {id:1,name:'Sr. VCI_A_MTS_P-03',subject:'NEET',date:'25 Jul 2020',time:'10:00 AM',duration:'75 mins • 45 Ques',status:'upcoming'},
+      {id:2,name:'VCI Batch Test - Physics',subject:'Physics',date:'28 Jul 2020',time:'09:00 AM',duration:'60 mins • 30 Ques',status:'upcoming'},
+      {id:3,name:'Full Syllabus Mock - 1',subject:'NEET',date:'05 Aug 2020',time:'10:30 AM',duration:'180 mins • 180 Ques',status:'upcoming'},
+      {id:4,name:'Chapterwise Test - Chemistry',subject:'Chemistry',date:'24 May 2020',time:'08:45 AM',duration:'180 mins • 180 Ques',status:'previous'},
+      {id:5,name:'Previous Mock - NEET 2019',subject:'NEET',date:'10 Apr 2020',time:'11:00 AM',duration:'180 mins • 180 Ques',status:'previous'}
+    ]);
   }
-  container.innerHTML = filtered.map((c) => `
-    <div class="card course-card">
-      <div class="img-placeholder">${c.title}</div>
-      <h3>${c.title}</h3>
-      <p>${c.description}</p>
-      <div class="course-footer">
-        <div>
-          <div class="price">${c.fee}</div>
-          <div class="duration">${c.duration} • ${c.category}</div>
-        </div>
-        <a href="register.html?course=${encodeURIComponent(c.title)}" class="btn btn-primary btn-sm">Apply Now</a>
-      </div>
+  if(!localStorage.getItem(KEYS.exams)){
+    write(KEYS.exams,[
+      {name:'VCI MTS P-01',date:'10 Jul 2020',total:450,per:41.17,rank:124,subject:'TOTAL'},
+      {name:'VCI MTS P-02',date:'17 Jul 2020',total:480,per:44.50,rank:98,subject:'TOTAL'},
+      {name:'Biology Mock - 1',date:'20 Jul 2020',total:360,per:72.00,rank:45,subject:'BIOLOGY'},
+      {name:'Physics Weekly',date:'22 Jul 2020',total:210,per:38.10,rank:210,subject:'PHYSICS'},
+      {name:'Chemistry Drill',date:'24 Jul 2020',total:240,per:56.25,rank:156,subject:'CHEMISTRY'},
+      {name:'VCI MTS P-03',date:'26 Jul 2020',total:510,per:47.22,rank:76,subject:'TOTAL'},
+      {name:'NEET Past Paper',date:'28 Jul 2020',total:540,per:50.00,rank:64,subject:'TOTAL'},
+      {name:'Biology Revision Test',date:'30 Jul 2020',total:380,per:68.40,rank:52,subject:'BIOLOGY'}
+    ]);
+  }
+  if(!localStorage.getItem(KEYS.notifications)){
+    write(KEYS.notifications,[
+      {id:1,title:'VCI Support',body:'Dear NIRMALA DEVI, your batch SR, TITAN BATCH-AE3 fee reminder is due. Please pay by 20th July.',type:'support',unread:true},
+      {id:2,title:'Batch Update',body:'New lecture schedule for TITAN BATCH-AE3 has been published. Check LMS Report.',type:'batch',unread:false}
+    ]);
+  }
+}
+/* == Navigation == */
+function showPage(id){
+  if(String(id).includes('.html')){ location.href = id; return; }
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById(id);
+  if(el) el.classList.add('active');
+  setBottomNav(id);
+  closeDrawer();
+  window.scrollTo(0,0);
+}
+function setBottomNav(page){
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  const map={'home-page':'nav-home','lms-page':'nav-dashboard','test-schedule-page':'nav-dashboard','exam-report-page':'nav-dashboard','notifications-page':'nav-inbox','contact-page':'nav-home'};
+  const target=map[page];
+  if(target){const el=document.getElementById(target);if(el)el.classList.add('active');}
+}
+/* Drawer */
+const drawerOverlay=document.getElementById('drawer-overlay');
+const drawer=document.getElementById('drawer');
+function openDrawer(){drawerOverlay.classList.add('open');drawer.classList.add('open');}
+function closeDrawer(){drawerOverlay.classList.remove('open');drawer.classList.remove('open');}
+function toast(msg,type='info'){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.className='alert alert-'+type+' show';
+  setTimeout(()=>el.classList.remove('show'),3000);
+}
+/* == PWA Install == */
+let deferredPrompt=null;
+const installBtn=document.getElementById('install-pwa');
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;if(installBtn)installBtn.style.display='inline-flex';});
+function installPWA(){if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;if(installBtn)installBtn.style.display='none';});}
+/* == Init == */
+document.addEventListener('DOMContentLoaded',()=>{
+  initStorage();
+  document.getElementById('student-name').textContent=STUDENT_NAME;
+  // drawer toggles
+  document.querySelectorAll('[data-drawer="open"]').forEach(b=>b.addEventListener('click',openDrawer));
+  document.querySelectorAll('[data-drawer="close"]').forEach(b=>b.addEventListener('click',closeDrawer));
+  drawerOverlay.addEventListener('click',closeDrawer);
+  // bottom nav
+  document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',(e)=>{
+    if(b.tagName==='A') return;
+    const t=b.dataset.to;if(t)showPage(t);
+  }));
+  // install button
+  if(installBtn)installBtn.addEventListener('click',installPWA);
+  // back buttons
+  document.querySelectorAll('[data-back="home"]').forEach(b=>b.addEventListener('click',()=>showPage('index.html')));
+  // page-specific init
+  const page=location.pathname.split('/').pop()||'index.html';
+  if(page==='lms-report.html')initLMS();
+  if(page==='test-schedule.html')initTestSchedule();
+  if(page==='test-exams-report.html')initExamReport();
+  if(page==='notifications.html')initNotifications();
+  if(page==='contact-us.html')initContact();
+});
+/* == PART 2A: LMS REPORT == */
+let lmsTab='lecture',lmsDate='15 Jul';
+function initLMS(){
+  renderLMSTab();
+  document.getElementById('lms-date-left').addEventListener('click',()=>shiftDate(-1));
+  document.getElementById('lms-date-right').addEventListener('click',()=>shiftDate(1));
+  document.querySelectorAll('#lms-page .tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('#lms-page .tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');lmsTab=t.dataset.tab;renderLMSTab();
+  }));
+}
+function shiftDate(dir){
+  const dates=['14 Jul','15 Jul, 2020','16 Jul'];
+  const i=dates.indexOf(lmsDate);let ni=i+dir;if(ni<0)ni=0;if(ni>dates.length-1)ni=dates.length-1;
+  lmsDate=dates[ni];document.getElementById('lms-date-text').textContent=lmsDate;renderLMSTab();
+}
+function renderLMSTab(){
+  const list=document.getElementById('lms-list');const all=read(KEYS.lms);const filtered=all.filter(x=>x.type===lmsTab);
+  list.innerHTML=filtered.map(x=>`
+    <div class="tl-item ${x.color}">
+      <div class="tl-header"><span class="tl-time">${x.time}</span><span class="tl-tick">✔✔</span></div>
+      <div class="tl-subject">${x.subject}</div>
+      <div class="tl-topic">${x.topic}</div>
+      <div class="tl-desc">${x.desc}</div>
+      <div class="tl-meta">${x.meta} • ${lmsDate}</div>
     </div>
   `).join('');
 }
-function initCoursesPage() {
-  const grid = document.querySelector('.course-grid');
-  const searchInput = document.getElementById('course-search');
-  const chips = document.querySelectorAll('.chip');
-  if (!grid) return;
-  let activeCategory = 'All';
-  const render = () => {
-    const q = searchInput ? searchInput.value.trim() : '';
-    renderCourses('.course-grid', { q, category: activeCategory === 'All' ? undefined : activeCategory });
-  };
-  render();
-  if (searchInput) searchInput.addEventListener('input', render);
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      chips.forEach((c) => c.classList.remove('active'));
-      chip.classList.add('active');
-      activeCategory = chip.dataset.category || 'All';
-      render();
+/* == PART 2A: TEST SCHEDULE == */
+function initTestSchedule(){
+  const cont=document.getElementById('upcoming-list');const tests=read(KEYS.tests);
+  const upcoming=tests.filter(t=>t.status==='upcoming');const previous=tests.filter(t=>t.status==='previous');
+  cont.innerHTML=upcoming.map(t=>`
+    <div class="test-card"><div class="t">${t.subject}</div><h4>${t.name}</h4>
+      <div class="meta">${t.date} • ${t.time}</div><div class="meta">${t.duration} • #${t.subject}</div>
+      <button class="btn btn-outline btn-block" onclick="toast('Viewing test details (demo)')">View</button></div>
+  `).join('');
+  document.getElementById('previous-list').innerHTML=previous.map(t=>`
+    <div class="prev-card"><div class="prev-left">
+      <div class="prev-date">${t.date}, ${t.time}</div><h4>${t.name}</h4>
+      <div class="prev-subjects">${t.subject} • ${t.subject}</div><div class="prev-meta">${t.duration} • #${t.subject}</div></div>
+      <div class="prev-right">
+        <button class="btn btn-outline" onclick="toast('Viewing result (demo)')">View</button>
+        <button class="btn btn-primary" onclick="toast('Result downloaded (demo)')">Result</button></div></div>
+  `).join('');
+}
+/* == PART 2B: EXAM REPORT == */
+let examTab='TOTAL';
+function initExamReport(){
+  document.querySelectorAll('#exam-report-page .tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('#exam-report-page .tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');examTab=t.dataset.tab;renderExamTable();
+  }));
+  renderExamTable();
+}
+function renderExamTable(){
+  const exams=read(KEYS.exams);const filtered=examTab==='TOTAL'?exams:exams.filter(e=>e.subject===examTab);
+  const avg=(filtered.reduce((s,e)=>s+e.per,0)/filtered.length||0).toFixed(2);
+  const gt=filtered.reduce((s,e)=>s+e.total,0);
+  document.getElementById('exam-avg').textContent=avg+'%';
+  document.getElementById('exam-gt').textContent=gt+'/'+(filtered.length*1000);
+  const tbody=document.getElementById('exam-tbody');
+  tbody.innerHTML=filtered.map((e,i)=>`
+    <tr><td><strong>${e.name}</strong><br><span style="font-size:0.75rem;color:var(--text-muted)">${e.date}</span></td>
+    <td>${e.total}</td><td>${e.per}%</td><td><span class="badge-rank">#${e.rank}</span></td></tr>
+  `).join('');
+}
+/* == PART 2B: NOTIFICATIONS == */
+function initNotifications(){
+  const list=document.getElementById('notif-list');const notifs=read(KEYS.notifications);
+  list.innerHTML=notifs.map(n=>`
+    <div class="navy-card ${n.unread?'':'white'}" onclick="toast('${n.title}: ${n.body.substring(0,40)}...')">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <strong style="font-size:0.9rem;color:var(--teal);">${n.title}</strong>${n.unread?'<span class="unread-badge">1</span>':''}</div>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin:0;">${n.body}</p></div>
+        <span class="chevron">›</span></div></div>
+  `).join('');
+  document.getElementById('notif-empty').innerHTML=`
+    <div class="navy-card white" style="text-align:center;"><p style="color:var(--text-muted);margin:0;">Notifications - No new messages</p>
+    <div class="row" style="margin-top:8px;"><span class="chevron">›</span></div></div>`;
+}
+/* == PART 2B: CONTACT == */
+function initContact(){
+  document.querySelectorAll('.action-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const txt=btn.querySelector('.t').textContent.trim();
+      if(txt.startsWith('TOLL FREE')||txt.startsWith('HELP LINE')){location.href='tel:+91-8000-123-456';toast('Dialing support number...');}
+      else if(txt.startsWith('info@')){location.href='mailto:info@vertexcareer.in';toast('Opening email app...');}
+      else if(txt.includes('YOUTUBE')){location.href='https://youtube.com/@vertexcareerinstitute';toast('Opening YouTube channel...');}
+      else if(txt.includes('FACEBOOK')){location.href='https://facebook.com/vertexcareerinstitute';toast('Opening Facebook page...');}
+      else if(txt.includes('TWITTER')){location.href='https://twitter.com/vertexcareerin';toast('Opening Twitter profile...');}
+      else if(txt.includes('JUST DIAL')){toast('Opening Just Dial listing...');}
+      else if(txt.includes('MAP')){location.href='https://maps.google.com/?q=Vertex+Career+Institute,+Main+Road,+City-332001';toast('Opening map...');}
+      else if(txt.includes('HTTPS')){location.href='https://vertexcareer.in';toast('Opening official website...');}
+      else{toast('Action triggered (demo)');}
     });
   });
 }
-function initStudentRegistration() {
-  const form = document.getElementById('register-form');
-  if (!form) return;
-  const urlParams = new URLSearchParams(location.search);
-  const courseSelect = document.getElementById('reg-course');
-  if (urlParams.get('course') && courseSelect) courseSelect.value = urlParams.get('course');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('reg-name').value.trim();
-    const email = document.getElementById('reg-email').value.trim();
-    const phone = document.getElementById('reg-phone').value.trim();
-    const dob = document.getElementById('reg-dob').value;
-    const course = document.getElementById('reg-course').value;
-    const password = document.getElementById('reg-password').value;
-    if (!name || !email || !phone || !dob || !course || !password) { showAlert('.form-header', 'error', 'Please fill in all required fields.'); return; }
-    const students = read(KEYS.students);
-    if (students.some((s) => s.email === email)) { showAlert('.form-header', 'error', 'A student with this email already exists.'); return; }
-    const student = { id: Date.now(), name, email, phone, dob, course, registeredAt: new Date().toISOString() };
-    students.push(student);
-    write(KEYS.students, students);
-    form.reset();
-    if (courseSelect) courseSelect.value = '';
-    showAlert('.form-header', 'success', 'Registration successful! Your details are stored locally (demo).');
-  });
-}
-function initAdmission() {
-  const form = document.getElementById('admission-form');
-  if (!form) return;
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('adm-name').value.trim();
-    const email = document.getElementById('adm-email').value.trim();
-    const phone = document.getElementById('adm-phone').value.trim();
-    const course = document.getElementById('adm-course').value;
-    const message = document.getElementById('adm-message').value.trim();
-    if (!name || !email || !phone || !course) { showAlert('.form-header', 'error', 'Please fill in all required fields.'); return; }
-    const admissions = read(KEYS.admissions);
-    admissions.push({ id: Date.now(), name, email, phone, course, message, status: 'Pending', appliedAt: new Date().toISOString() });
-    write(KEYS.admissions, admissions);
-    form.reset();
-    showAlert('.form-header', 'success', 'Your admission application has been submitted successfully.');
-  });
-}
-function initContact() {
-  const form = document.getElementById('contact-form');
-  if (!form) return;
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('ct-name').value.trim();
-    const email = document.getElementById('ct-email').value.trim();
-    const subject = document.getElementById('ct-subject').value.trim();
-    const message = document.getElementById('ct-message').value.trim();
-    if (!name || !email || !subject || !message) { showAlert('.form-header', 'error', 'Please fill in all fields.'); return; }
-    const contacts = read(KEYS.contacts);
-    contacts.push({ id: Date.now(), name, email, subject, message, receivedAt: new Date().toISOString() });
-    write(KEYS.contacts, contacts);
-    form.reset();
-    showAlert('.form-header', 'success', 'Thank you! Your message has been sent (demo).');
-  });
-}
-function initAdminLogin() {
-  const form = document.getElementById('admin-login-form');
-  if (!form) return;
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const email = document.getElementById('adm-email').value.trim();
-    const password = document.getElementById('adm-password').value;
-    const admins = read(KEYS.admins);
-    const admin = admins.find((a) => a.email === email && a.password === password);
-    if (!admin) { showAlert('.form-header', 'error', 'Invalid email or password.'); return; }
-    localStorage.setItem('vci_admin_logged_in', 'true');
-    localStorage.setItem('vci_admin_name', admin.name);
-    location.href = 'admin-dashboard.html';
-  });
-}
-function isAdminLoggedIn() { return localStorage.getItem('vci_admin_logged_in') === 'true'; }
-function requireAdmin() { if (!isAdminLoggedIn()) { location.href = 'admin-login.html'; } }
-function logout() { localStorage.removeItem('vci_admin_logged_in'); localStorage.removeItem('vci_admin_name'); location.href = 'index.html'; }
-function initAdminDashboard() {
-  requireAdmin();
-  document.getElementById('admin-name').textContent = localStorage.getItem('vci_admin_name') || 'Admin';
-  document.getElementById('btn-logout').addEventListener('click', logout);
-  const students = read(KEYS.students);
-  const courses = read(KEYS.courses);
-  const admissions = read(KEYS.admissions);
-  const contacts = read(KEYS.contacts);
-  document.getElementById('stat-students').textContent = students.length;
-  document.getElementById('stat-courses').textContent = courses.length;
-  document.getElementById('stat-admissions').textContent = admissions.length;
-  document.getElementById('stat-contacts').textContent = contacts.length;
-  const tbody = document.getElementById('students-tbody');
-  if (tbody) {
-    if (students.length === 0) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color: var(--text-muted);">No students registered yet.</td></tr>'; }
-    else { tbody.innerHTML = students.map((s) => `<tr><td>${s.name}</td><td>${s.email}</td><td>${s.phone}</td><td>${s.course}</td><td>${new Date(s.registeredAt).toLocaleDateString()}</td></tr>`).join(''); }
-  }
-  const admList = document.getElementById('admissions-list');
-  if (admList) {
-    if (admissions.length === 0) { admList.innerHTML = '<p style="color: var(--text-muted);">No admission applications yet.</p>'; }
-    else { admList.innerHTML = admissions.slice().reverse().slice(0, 5).map((a) => `<div class="card" style="padding: 12px; display:flex; justify-content:space-between; align-items:center;"><div><div style="font-weight:700">${a.name}</div><div style="font-size:0.85rem; color:var(--text-muted)">${a.email} • ${a.course}</div></div><span class="badge" style="background:#fef3c7; color:#92400e">${a.status}</span></div>`).join(''); }
-  }
-  const coursesList = document.getElementById('courses-list');
-  if (coursesList) {
-    if (courses.length === 0) { coursesList.innerHTML = '<p style="color: var(--text-muted);">No courses available.</p>'; }
-    else { coursesList.innerHTML = courses.map((c) => `<div class="card" style="padding: 12px; display:flex; justify-content:space-between; align-items:center;"><div><div style="font-weight:700">${c.title}</div><div style="font-size:0.85rem; color:var(--text-muted)">${c.duration} • ${c.fee}</div></div></div>`).join(''); }
-  }
-}
-document.addEventListener('DOMContentLoaded', () => {
-  initStorage();
-  initSharedNav();
-  const page = location.pathname.split('/').pop() || 'index.html';
-  if (page === 'index.html') renderCourses('#home-course-grid', {});
-  if (page === 'courses.html') initCoursesPage();
-  if (page === 'register.html') initStudentRegistration();
-  if (page === 'admission.html') initAdmission();
-  if (page === 'contact.html') initContact();
-  if (page === 'admin-login.html') initAdminLogin();
-  if (page === 'admin-dashboard.html') initAdminDashboard();
-});
+/* == END PART 2B == */

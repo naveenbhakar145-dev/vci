@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#020617">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>Contact Us | VCI</title>
+</head>
+<body>
+  <div class="app">
+    <div id="drawer-overlay" class="drawer-overlay" data-drawer="close"></div>
+    <div id="drawer" class="drawer">
+      <div class="drawer-header">
+        <button class="drawer-close" data-drawer="close">✕</button>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="drawer-avatar">ND</div>
+          <div class="drawer-info">
+            <div class="drawer-name">NIRMALA DEVI</div>
+            <div class="drawer-session">SESSION : 20_21</div>
+          </div>
+        </div>
+      </div>
+      <div class="drawer-nav">
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">🏠</span>HOME</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">📚</span>STUDENTS</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">ℹ️</span>ABOUT</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">🎤</span>DIRECTOR MESSAGE</div>
+        <div class="drawer-item" onclick="showPage('contact-us.html');closeDrawer();"><span class="k">📞</span>CONTACT</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">⚙️</span>SETTINGS</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();"><span class="k">📱</span>VCI E-LEARNING APP</div>
+        <div class="drawer-item" onclick="showPage('index.html');closeDrawer();" style="color:var(--danger);border-color:rgba(239,68,68,0.25);"><span class="k">🚪</span>LOGOUT</div>
+      </div>
+      <div class="drawer-footer">Version - 1.0.0</div>
+    </div>
+    <div id="contact-page" class="page navy-bg">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="menu-btn" data-drawer="open">☰</button>
+        </div>
+        <div class="header-center">
+          <div class="page-title">CONTACT US</div>
+        </div>
+        <div class="header-right"></div>
+      </header>
+      <div class="container" style="padding-top:8px;">
+        <div class="navy-card white" style="text-align:center;">
+          <div style="font-size:2rem;margin-bottom:8px;">▲</div>
+          <h3>VERTEX CAREER INSTITUTE</h3>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin:0;">Main Road, City - 332001</p>
+        </div>
+        <button class="action-btn" onclick="location.href='https://maps.google.com/?q=Vertex+Career+Institute,+Main+Road,+City-332001'"><span class="k">📍</span><span class="t">VIEW ON MAP</span><span class="chevron-small">›</span></button>
+        <button class="action-btn" onclick="location.href='tel:+91-8000-123-456'"><span class="k">📞</span><span class="t">TOLL FREE NUMBER</span><span class="chevron-small">›</span></button>
+        <button class="action-btn" onclick="location.href='tel:+91-9000-654-321'"><span class="k">☎️</span><span class="t">HELP LINE</span><span class="chevron-small">›</span></button>
+        <button class="action-btn" onclick="location.href='mailto:info@vertexcareer.in'"><span class="k">✉️</span><span class="t">info@vertexcareer.in</span><span class="chevron-small">›</span></button>
+        <button class="action-btn" onclick="location.href='https://vertexcareer.in'"><span class="k">🌐</span><span class="t">HTTPS://VERTEXCAREER.IN</span><span class="chevron-small">›</span></button>
+        <button class="action-btn" onclick="location.href='https://youtube.com/@vertexcareerinstitute'"><span class="k">▶️</span><span class="t">VERTEX ON YOUTUBE</span><span class="chevron-small">›</span></button>
+        <button class="action-btn" onclick="location.href='https://facebook.com/vertexcareerinstitute'"><span class="k">📘</span><span class="t">VISIT FACEBOOK PAGE</span><span class="chevron-small">›</span></button>
+        <button class="action-btn" onclick="location.href='https://twitter.com/vertexcareerin'"><span class="k">🐦</span><span class="t">VISIT US ON TWITTER</span><span class="chevron-small">›</span></button>
+        <button class="action-btn" onclick="toast('Opening Just Dial listing...')"><span class="k">📇</span><span class="t">VIEW ON JUST DIAL</span><span class="chevron-small">›</span></button>
+        <div style="padding:0 16px 110px;"></div>
+      </div>
+      <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active" id="nav-home6" data-to="index.html"><span class="k">🏠</span>Home</a>
+        <a href="lms-report.html" class="nav-item" id="nav-dashboard6" data-to="lms-report.html"><span class="k">📊</span>Dashboard</a>
+        <a href="index.html" class="nav-item" id="nav-students6" data-to="index.html"><span class="k">👥</span>Students</a>
+        <a href="notifications.html" class="nav-item" id="nav-inbox6" data-to="notifications.html"><span class="k">💬</span>Inbox</a>
+      </nav>
+    </div>
+    <div id="toast" class="alert"></div>
+    <button id="install-pwa" style="display:none;position:fixed;right:16px;bottom:86px;z-index:100;" class="btn btn-outline" onclick="installPWA()">Install App</button>
+  </div>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
