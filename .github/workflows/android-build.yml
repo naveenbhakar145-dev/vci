@@ -27,11 +27,8 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          cmdline-tools: latest
-          platform-tools: latest
-          platforms: 'android-34'
-          build-tools: '34.0.0'
-
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
+          
       - name: Create www directory and copy web files
         run: |
           mkdir -p www
