@@ -28,16 +28,17 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           cmdline-tools: latest
+          platform-tools: latest
+          platforms: ['android-34']
           build-tools: '34.0.0'
 
-      - name: Accept Android SDK licenses
+      - name: Create www directory and copy web files
         run: |
-          mkdir -p $ANDROID_HOME/licenses
-          echo "d56f5187479451eabf01fb78af6dfcb131a6481e" > $ANDROID_HOME/licenses/android-sdk-license
-          echo "24333f8a63b6825ea9c5514f83c2829b004d1fee" > $ANDROID_HOME/licenses/android-sdk-preview-license
+          mkdir -p www
+          cp -r *.html css js manifest.json sw.js icons www/
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
       - name: Add Android platform
         run: npx cap add android
